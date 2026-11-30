@@ -12,8 +12,7 @@ const SITE = "https://yellfie.vercel.app/";
 const REPO = "https://github.com/khjabir/yellfie";
 const AUTHOR = { name: "khjabir", url: "https://github.com/khjabir" };
 // Google Search Console → Add property → "HTML tag" gives a code like "abc123…". Paste it here, run `npm run seo`, deploy, then press Verify.
-const GOOGLE_VERIFY =
-  '<meta name="google-site-verification" content="HPJ7itXcg2Kw-vqUs13Nj3Keu3S2X9qC56kFzonbB_0" />';
+const GOOGLE_VERIFY = "HPJ7itXcg2Kw-vqUs13Nj3Keu3S2X9qC56kFzonbB_0";
 const TITLE = "Yellfie – Free Voice & Camera Party Games to Play Online";
 const TAGLINE =
   "Party games you play with your voice, your face and your whole body.";
