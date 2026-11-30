@@ -88,7 +88,7 @@ img { max-width: 100%; display: block; }
 }
 
 /* ---------- setup screen ---------- */
-.screen { min-height: 100vh; }
+.screen { min-height: 100vh; min-height: 100dvh; }
 #setup {
   display: grid; place-items: center;
   padding: calc(32px + var(--sat)) calc(20px + var(--sar)) calc(48px + var(--sab)) calc(20px + var(--sal));
@@ -190,7 +190,7 @@ img { max-width: 100%; display: block; }
   display: grid; place-items: center; overflow-y: auto;
   padding: calc(20px + var(--sat)) calc(20px + var(--sar)) calc(20px + var(--sab)) calc(20px + var(--sal));
 }
-.modal { width: min(620px, 100%); max-height: calc(100vh - 40px); overflow-y: auto; position: relative; }
+.modal { width: min(620px, 100%); max-height: calc(100vh - 40px); max-height: calc(100dvh - 40px); overflow-y: auto; position: relative; }
 .modal h2 { font-family: var(--display); font-weight: 400; font-size: 2rem; margin: 0 0 14px; }
 .modal h3 { margin: 22px 0 8px; font-size: 1.1rem; }
 .modal .close { position: absolute; top: 14px; right: 14px; }
@@ -260,6 +260,7 @@ input[type=range] { accent-color: var(--pink); width: 180px; }
 .howto { text-align: left; margin: 14px auto; padding: 0; list-style: none; max-width: 52ch; display: grid; gap: 8px; }
 .howto li { display: flex; gap: 10px; font-size: 1.1rem; font-weight: 600; }
 .howto li::before { content: ''; flex: none; width: 12px; height: 12px; margin-top: .45em; border-radius: 50%; background: var(--pink); border: 2.5px solid var(--ink); }
+.tip { font-weight: 700; color: #5a4e75; margin: 6px 0 0; }
 .crowd { background: #F1E6FF; border: 2.5px dashed var(--ink); border-radius: 16px; padding: 10px 14px; font-weight: 700; margin: 14px 0; }
 .order { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 12px 0 18px; }
 .order .chip { font-size: .95rem; }
@@ -328,14 +329,45 @@ input[type=range] { accent-color: var(--pink); width: 180px; }
   body { font-size: 16px; }
   .brand .wordmark { font-size: 40px; }
   .brand img { width: 56px; }
-  .hud-score { font-size: 2.4rem; min-width: 80px; }
+  .step { width: 100px; }
+  .card { padding: 18px; }
+}
+/* compact game HUD for phones, upright (narrow) or sideways (short) */
+@media (max-width: 640px), (max-height: 520px) {
+  .hud-score { font-size: 2.4rem; min-width: 80px; margin-left: auto; }
+  .hud-score small { font-size: .8rem; }
   .hud-player { font-size: 1rem; }
   .hud-player .av { width: 36px; height: 36px; font-size: 1.2rem; }
   .hud-game { display: none; }
   .hud-hint { font-size: 1rem; padding: 8px 14px; bottom: 14px; }
-  .step { width: 100px; }
-  .card { padding: 18px; }
+  .stage-exit { top: calc(66px + var(--sat)); }
+  .stage-exit .btn { min-height: 34px; font-size: .8rem; }
+  .count { font-size: min(42vw, 60vh, 320px); }
 }
+/* sideways phones: cards must fit a very short screen */
+@media (max-height: 520px) {
+  .overlay { place-items: start center; }
+  .panel { padding: 14px 18px; }
+  .panel .big-emoji { font-size: 54px; margin: 0; }
+  .panel h2 { font-size: 1.8rem; }
+  .howto { gap: 4px; margin: 8px auto; }
+  .howto li { font-size: 1rem; }
+  .upnext .who-big { width: 72px; height: 72px; font-size: 44px; margin-bottom: 4px; }
+  .upnext .name { font-size: 2.4rem; }
+  .turn-score { font-size: 3.4rem; }
+  .podium { min-height: 170px; margin: 8px 0 4px; }
+  .step.p1 .block { height: 90px; } .step.p2 .block { height: 64px; } .step.p3 .block { height: 44px; }
+  .step .av { width: 52px; height: 52px; font-size: 30px; }
+  .overlay.dock { place-items: end center; }
+}
+/* cards that bring their own "Back to games" button do not need Quit on top of them */
+@media (max-width: 640px), (max-height: 520px) {
+  /* keep Start / Play again in view while the rest of the card scrolls */
+  .panel:not(.compact) .panel-actions { position: sticky; bottom: calc(-20px - var(--sab)); z-index: 2; margin: 8px -18px -18px; padding: 8px 18px calc(10px + var(--sab)); background: var(--cream); border-top: 2.5px dashed var(--ink); border-radius: 0 0 22px 22px; }
+  .panel:not(.compact) .panel-actions .btn { min-height: 44px; }
+  #stage:has(#overlayHost [data-act="back"]) .stage-exit, #stage:has(#overlayHost [data-act="lobby"]) .stage-exit { display: none; }
+}
+@media (max-height: 520px) { .panel:not(.compact) .panel-actions { margin-bottom: -14px; } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .wordmark span { transform: none; }

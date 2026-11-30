@@ -8,7 +8,7 @@ export default {
   tagline: 'Yell to run on green. Total silence on red.',
   howTo: ['While the light is green, make noise to run. Louder is faster.', 'The moment it turns red, go silent. Any sound and the guard sends you back 10 metres.', 'Get as far as you can in 35 seconds.'],
   crowd: 'Everyone else: cheer on green… then try to make them laugh on red.',
-  unit: 'metres',
+  unit: 'metres', wide: true,
   variety: 'light timings',
   quip(s) { return s >= 150 ? 'A sprinting, screaming legend.' : s >= 90 ? 'Fast feet, big lungs.' : s >= 40 ? 'Got there… eventually.' : 'The guard barely had to look up.'; },
   create(api) {

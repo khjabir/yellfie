@@ -5,7 +5,7 @@ export default {
   tagline: 'Make noise to fly, go quiet to drop.',
   howTo: ['Any sound lifts the bird: hum, sing, shout, "aaaah".', 'Go quiet and it drops.', 'Fly through the gaps. One bump and your turn is over.'],
   crowd: 'Everyone else, stay quiet. Your noise lifts the bird too, so laughing counts against them.',
-  unit: 'gaps',
+  unit: 'gaps', wide: true,
   quip(s) { return s >= 20 ? 'Absolute lungs of steel.' : s >= 10 ? 'That bird has frequent-flyer miles now.' : s >= 4 ? 'Wings were flapping, the voice was cracking.' : null; },
   create(api) {
     const bird = { x: 0, y: 0, vy: 0, rot: 0, flap: 0, dead: false, deadT: 0 };

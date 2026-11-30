@@ -75,7 +75,7 @@ export default {
         }
         if (parade) for (let k = 0; k < 6; k++) emoji(g, ['💃', '🕺', '🐸', '🦆', '🐧', '🦩'][k], -100 + ((parade.t * 260 * u + k * 140 * u) % (W + 200)), H * 0.8 + Math.abs(Math.sin(parade.t * 8 + k)) * -40 * u, 80 * u);
         // crack-o-meter
-        const mh = H * 0.5, mx = W - 70 * u, my = H * 0.22;
+        const my = Math.max(H * 0.22, 118), mh = Math.min(H * 0.5, H - my - 70), mx = W - 70 * u; // starts below the score chip
         blob(g, mx, my, 40 * u, mh, 20 * u, C.cream, { lw: 5 });
         const fh = (mh - 10) * clamp(meter); blob(g, mx + 5, my + mh - 5 - fh, 40 * u - 10, Math.max(0, fh), 15 * u, meter > 0.7 ? C.red : meter > 0.35 ? C.orange : C.mint, { lw: 0 });
         emoji(g, meter > 0.7 ? '🤭' : meter > 0.35 ? '🙂' : '😐', mx + 20 * u, my - 34 * u, 48 * u);

@@ -66,8 +66,12 @@ export default {
         // readouts
         const db = Math.round(40 + api.mic.loud * 85);
         if (phase === 'breath') text(g, 'Deep breath…', W / 2, H * 0.5, { size: 80 * u, color: C.sky });
-        if (phase === 'roar') { text(g, 'ROAR!', W / 2, H * 0.5, { size: (110 + api.mic.loud * 60) * u, color: C.sun }); text(g, `${db} dB`, W * 0.84, H * 0.5, { size: 54 * u, color: C.cream }); }
-        if (phase === 'result') { const t = tierOf(final); text(g, `${final}`, W * 0.82, H * 0.42, { size: 110 * u, color: C.sun }); text(g, `${t[1]} ${t[2]}`, W * 0.82, H * 0.56, { size: 44 * u, color: C.cream, font: undefined }); }
+        if (phase === 'roar') { text(g, 'ROAR!', W / 2, H * 0.5, { size: (110 + api.mic.loud * 60) * u, color: C.sun }); text(g, `${db} dB`, W >= H ? W * 0.84 : W / 2, W >= H ? H * 0.5 : H * 0.95, { size: 54 * u, color: C.cream }); }
+        if (phase === 'result') {
+          const t = tierOf(final); // beside the tower on wide screens, under it on upright phones
+          if (W >= H) { text(g, `${final}`, W * 0.82, H * 0.42, { size: 110 * u, color: C.sun }); text(g, `${t[1]} ${t[2]}`, W * 0.82, H * 0.56, { size: 44 * u, color: C.cream }); }
+          else { text(g, `${final}`, W * 0.34, H * 0.95, { size: 84 * u, color: C.sun }); text(g, `${t[1]} ${t[2]}`, W * 0.7, H * 0.95, { size: 36 * u, color: C.cream }); }
+        }
       },
     };
   },

@@ -9,7 +9,7 @@ export default {
   howTo: ['Hold your arms out and flap. Every downward flap lifts the chicken; bigger flaps lift more.', 'Stop flapping and it sinks. Fly through the gaps between the trees.', 'Three bumps and the chicken is grounded.'],
   crowd: 'Everyone else: cluck. Loudly. It definitely helps.',
   ready: 'Step back until your head and both arms are on screen, arms out like wings.',
-  unit: 'gaps',
+  unit: 'gaps', wide: true,
   quip(s) { return s >= 18 ? 'That chicken can FLY. Science is baffled.' : s >= 9 ? 'Majestic. Sweaty, but majestic.' : s >= 3 ? 'More of a controlled fall.' : 'Chickens: confirmed flightless.'; },
   create(api) {
     const bird = { y: api.H * 0.45, vy: 0, inv: 0 };

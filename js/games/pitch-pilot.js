@@ -6,7 +6,7 @@ export default {
   tagline: 'Hum high to climb, hum low to dive.',
   howTo: ['First, hum your lowest note, then your highest. That sets your flying range.', 'Your rocket follows your pitch. Go quiet and it sinks.', 'Grab stars, slip through the asteroid gaps. You have three shields.'],
   crowd: 'Everyone else: keep it down. A stray giggle can send the rocket into a rock.',
-  unit: 'points',
+  unit: 'points', wide: true,
   create(api) {
     let phase = 'calLow', pt = 0, lows = [], highs = [], lo = 110, hi = 300;
     const ship = { x: 0, y: 0, inv: 0, trail: [] };

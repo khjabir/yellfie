@@ -41,7 +41,7 @@ export default {
         } else if (pt >= SHOW) { i++; if (i >= ROUNDS) { api.end(); return; } phase = 'listen'; pt = 0; played = false; cur = null; }
       },
       draw(g, W, H) {
-        const u = api.u, note = notes[Math.min(i, ROUNDS - 1)], cy = H * 0.56, span = H * 0.26; // span = 300 cents
+        const u = api.u, note = notes[Math.min(i, ROUNDS - 1)], short = H < 520, cy = H * (short ? 0.62 : 0.56), span = H * (short ? 0.21 : 0.26), msgY = short ? 124 : Math.max(150 * u, 130); // span = 300 cents; a sideways phone gets a squatter staff
         const bg = g.createRadialGradient(W / 2, cy, 40, W / 2, cy, Math.max(W, H) * 0.7); bg.addColorStop(0, '#472090'); bg.addColorStop(1, '#170A33'); g.fillStyle = bg; g.fillRect(0, 0, W, H);
         const x0 = W * 0.14, x1 = W * 0.86;
         // staff: the target line in the middle, a semitone per faint line
@@ -50,7 +50,7 @@ export default {
         blob(g, x1 + 12 * u, cy - 26 * u, 84 * u, 52 * u, 14 * u, C.mint, { lw: 4 }); text(g, note.name, x1 + 54 * u, cy, { size: 32 * u, color: C.ink, stroke: null });
         if (phase === 'listen') {
           const k = 1 + Math.sin(performance.now() / 90) * 0.06; emoji(g, '🔊', W / 2, cy, 150 * u * k);
-          text(g, 'Listen', W / 2, Math.max(150 * u, 130), { size: 70 * u, color: C.sky });
+          text(g, 'Listen', W / 2, msgY, { size: 70 * u, color: C.sky });
         } else {
           if (tuner) {
             const y = (c) => cy - clamp(c / 300, -1.15, 1.15) * span; g.lineCap = 'round'; g.lineJoin = 'round';
@@ -61,7 +61,7 @@ export default {
             }
             if (phase === 'sing' && cur !== null) emoji(g, '🎤', x1, y(cur), 54 * u);
           } else emoji(g, '🎤', W / 2, cy, (120 + clamp(api.mic.level) * 50) * u);
-          text(g, phase === 'sing' ? (cur === null ? 'Sing it back!' : !tuner ? 'Hold it…' : Math.abs(cur) < 25 ? 'Hold it right there!' : cur > 0 ? 'A bit lower' : 'A bit higher') : `${pts} / 100`, W / 2, Math.max(150 * u, 130), { size: 60 * u, color: phase === 'show' ? C.sun : C.pink });
+          text(g, phase === 'sing' ? (cur === null ? 'Sing it back!' : !tuner ? 'Hold it…' : Math.abs(cur) < 25 ? 'Hold it right there!' : cur > 0 ? 'A bit lower' : 'A bit higher') : `${pts} / 100`, W / 2, msgY, { size: 60 * u, color: phase === 'show' ? C.sun : C.pink });
         }
         for (let k = 0; k < ROUNDS; k++) emoji(g, k < i ? '✅' : k === i ? '🎵' : '⚪', W / 2 - (ROUNDS - 1) * 24 * u + k * 48 * u, Math.max(100 * u, 88), 32 * u);
       },

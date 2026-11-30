@@ -38,10 +38,11 @@ export default {
   howTo: ['Jog on the spot and pump your arms: your hero runs. Faster jogging, faster hero.', 'Jump for real to jump over crates, pits and critters (land on a critter to squash it). Crouch to duck under bats.', 'Grab coins and reach the flag before the 60 seconds run out. You have three hearts.'],
   crowd: 'Everyone else: shout "JUMP!" at every pit. Possibly a bit too early.',
   ready: 'Clear some floor space, then step back until your head, arms and hips are on screen. Stand tall for the countdown.',
-  unit: 'points',
+  unit: 'points', wide: true,
   variety: 'levels',
   quip(s, api) { const p = api.progress || 0; return api.won ? 'Level cleared! A true couch athlete.' : p >= 0.75 ? 'So close to the flag. Legs of steel.' : p >= 0.4 ? 'A solid run. Catch your breath!' : p >= 0.12 ? 'The critters send their regards.' : 'The hero barely left the house.'; },
   create(api) {
+    const heroX = () => api.W * (api.W < api.H ? 0.22 : 0.3); // further left on upright phones, for more look-ahead
     const L = buildLevel((api.shared.seed ||= 1 + Math.floor(Math.random() * 1e9)));
     const hero = { x: 0, h: 0, vx: 0, vh: 0, ground: true, on: null, duck: false, inv: 0, phase: 0, boosted: false, airT: 0 };
     let t = 0, hearts = 3, coins = 0, stomps = 0, bonus = 0, far = 0, over = false, blocked = false, idleT = 0;
@@ -123,7 +124,7 @@ export default {
           f.x += f.dir * f.v * dt; if (f.x < f.a) { f.x = f.a; f.dir = 1; } else if (f.x > f.b) { f.x = f.b; f.dir = -1; }
           const bot = f.fly ? f.h - 20 : 0, top = f.fly ? f.h + 20 : 46;
           if (Math.abs(f.x - hero.x) < HW + 24 && hero.h < top && hero.h + tall() > bot) {
-            if (hero.vh < 0 && ph >= top - 16) { f.alive = false; stomps++; hero.vh = JUMP * 0.6; hero.airT = 0.3; api.sfx.pop(); api.sfx.point(); api.fx.burst(api.W * 0.3, api.H * 0.76 - top * api.u, { n: 12, emojis: ['💫', '⭐'], speed: 260, size: 6 }); api.fx.float(api.W * 0.3, api.H * 0.76 - (top + 90) * api.u, '+15 squash!', { color: C.mint }); }
+            if (hero.vh < 0 && ph >= top - 16) { f.alive = false; stomps++; hero.vh = JUMP * 0.6; hero.airT = 0.3; api.sfx.pop(); api.sfx.point(); api.fx.burst(heroX(), api.H * 0.76 - top * api.u, { n: 12, emojis: ['💫', '⭐'], speed: 260, size: 6 }); api.fx.float(heroX(), api.H * 0.76 - (top + 90) * api.u, '+15 squash!', { color: C.mint }); }
             else if (hero.inv <= 0) { hurt(false); if (over) return; }
           }
         }
@@ -132,13 +133,13 @@ export default {
         for (const c of L.coins) if (!c.got && Math.abs(c.x - hero.x) < 36 && Math.abs(c.h - mid) < 54) { c.got = true; coins++; api.sfx.coin(); }
         far = Math.max(far, hero.x); score();
         // the flag
-        if (hero.x >= L.flag) { over = true; api.won = true; bonus = 100 + Math.round(Math.max(0, DUR - t) * 5); score(); api.hint(''); api.sfx.fanfare(); api.banner('Level clear!', { color: C.mint, sub: `+${bonus} bonus` }); api.fx.burst(api.W * 0.3, api.H * 0.5, { n: 50, speed: 650 }); setTimeout(() => api.end(), 1500); return; }
+        if (hero.x >= L.flag) { over = true; api.won = true; bonus = 100 + Math.round(Math.max(0, DUR - t) * 5); score(); api.hint(''); api.sfx.fanfare(); api.banner('Level clear!', { color: C.mint, sub: `+${bonus} bonus` }); api.fx.burst(heroX(), api.H * 0.5, { n: 50, speed: 650 }); setTimeout(() => api.end(), 1500); return; }
         if (t >= DUR) { over = true; api.hint(''); api.banner("Time's up!", { color: C.sun }); setTimeout(() => api.end(), 1100); return; }
         idleT = run > 0 || !hero.ground ? 0 : idleT + dt;
         api.hint(!sb ? 'Step back so we can see your head, arms and hips' : blocked ? 'Jump over it!' : idleT > 1.5 ? 'Jog on the spot and pump your arms to run!' : '');
       },
       draw(g, W, H) {
-        const u = api.u, gy = H * 0.76, hx = W * 0.3, X = (wx) => hx + (wx - hero.x) * u, Y = (h) => gy - h * u, now = performance.now();
+        const u = api.u, gy = H * 0.76, hx = heroX(), X = (wx) => hx + (wx - hero.x) * u, Y = (h) => gy - h * u, now = performance.now();
         const x0 = hero.x - hx / u - 120, x1 = hero.x + (W - hx) / u + 120, vis = (a, b = a) => b > x0 && a < x1;
         // sky, sun, clouds and hills drifting at different speeds
         const sky = g.createLinearGradient(0, 0, 0, gy); sky.addColorStop(0, '#59B8FF'); sky.addColorStop(1, '#CDEBFF'); g.fillStyle = sky; g.fillRect(0, 0, W, H);
@@ -167,12 +168,13 @@ export default {
           emoji(g, api.player.avatar, hx, sh - 22 * u + (air ? 0 : Math.abs(sw) * 3 * u), 62 * u, air ? -0.12 : 0);
         }
         // hearts, coins and progress
-        const top = Math.max(98 * u, 86);
+        const top = Math.max(98 * u, W < 520 ? 96 : 86);
         for (let i = 0; i < 3; i++) emoji(g, i < hearts ? '❤️' : '🖤', W / 2 - 40 * u + i * 40 * u, top, 30 * u);
         const bw = Math.min(360 * u, W * 0.5), bx = W / 2 - bw / 2, by = top + 34 * u, k = clamp(hero.x / L.flag);
         blob(g, bx, by, bw, 14 * u, 7 * u, C.cream, { lw: 4 }); if (k > 0.02) blob(g, bx, by, bw * k, 14 * u, 7 * u, C.mint, { lw: 4 });
         emoji(g, api.player.avatar, bx + bw * k, by + 7 * u, 30 * u); emoji(g, '🏁', bx + bw + 22 * u, by + 7 * u, 28 * u);
-        g.beginPath(); g.ellipse(bx - 62 * u, top, 11 * u, 13 * u, 0, 0, 7); g.fillStyle = C.sun; g.fill(); g.lineWidth = 3; g.strokeStyle = C.ink; g.stroke(); text(g, `${coins}`, bx - 44 * u, top + 2 * u, { size: 28 * u, color: C.cream, align: 'left' });
+        const cx = bx - 76 * u < 124 ? W / 2 + 86 * u : bx - 62 * u; // coin count: left of the bar, or beside the hearts when Quit sits there
+        g.beginPath(); g.ellipse(cx, top, 11 * u, 13 * u, 0, 0, 7); g.fillStyle = C.sun; g.fill(); g.lineWidth = 3; g.strokeStyle = C.ink; g.stroke(); text(g, `${coins}`, cx + 18 * u, top + 2 * u, { size: 28 * u, color: C.cream, align: 'left' });
         // the mirror: you, with the lines your shoulders must cross to jump or duck.
         // It sits bottom-left, behind the hero, so it never hides what is coming up on the right.
         const pr = Math.max(74, 104 * u), px = pr + 20 * u, py = H - pr - 20 * u, sc = (2.2 * pr) / Math.min(W, H); mirror = { x: px, y: py, r: pr };

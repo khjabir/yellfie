@@ -7,7 +7,7 @@ export default {
   tagline: 'Shout "HUP!" to jump the logs. Stay quiet under the bees.',
   howTo: ['A short loud sound ("hup!", "hey!", a clap) makes the frog jump.', 'Hold the sound a bit longer for a bigger jump.', 'Jump over logs. Do NOT jump into the bees. Grab flies for +5.'],
   crowd: 'Everyone else: stay quiet, a stray shout makes the frog jump.',
-  unit: 'metres',
+  unit: 'metres', wide: true,
   create(api) {
     const frog = { y: 0, vy: 0, ground: true, hold: 0, squash: 0, inv: 0 };
     let obs = [], flies = [], t = 0, dist = 0, bonus = 0, lives = 3, spawnT = 1.2, prevLv = 0, scroll = 0, over = false;

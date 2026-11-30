@@ -108,7 +108,7 @@ export default {
           const s = 1 + pt * 2; g.save(); g.globalAlpha = Math.max(0, 1 - pt * 1.5); g.translate(W / 2, H / 2); g.scale(s, s); g.translate(-W / 2, -H / 2); g.drawImage(wallCv, 0, 0, W, H); g.restore();
         } else if (api.outlines) drawSkeleton(g, sb, { color: C.mint, lw: 6 });
         for (const b of bricks) { g.save(); g.translate(b.x, b.y); g.rotate(b.r); g.fillStyle = '#D9663F'; g.strokeStyle = C.ink; g.lineWidth = 4; g.fillRect(-b.w / 2, -b.w / 4, b.w, b.w / 2); g.strokeRect(-b.w / 2, -b.w / 4, b.w, b.w / 2); g.restore(); }
-        for (let k = 0; k < N; k++) emoji(g, k < i ? '✅' : '🧱', W / 2 - (N - 1) * 26 * u + k * 52 * u, 100 * u, 36 * u, 0, k <= i ? 1 : 0.5);
+        for (let k = 0; k < N; k++) emoji(g, k < i ? '✅' : '🧱', W / 2 - (N - 1) * 26 * u + k * 52 * u, W < 520 ? 114 : Math.max(100 * u, 88), 36 * u, 0, k <= i ? 1 : 0.5);
       },
     };
   },

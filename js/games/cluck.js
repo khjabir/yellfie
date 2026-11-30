@@ -13,10 +13,11 @@ export default {
   tagline: 'Cluck softly to walk, cluck loudly to jump. Mind the knives.',
   howTo: ['Make hen sounds: "bok, bok, bok". A soft cluck walks the hen forward; the louder you cluck, the faster it walks.', 'A LOUD cluck makes it jump, and the louder it is, the higher and further it goes. Jump the gaps.', 'Knives hang from above: jump too high and you hit them, so control your volume. Keep moving, because a fox is coming up behind you.'],
   crowd: 'Everyone else: no clucking! The hen hears you too.',
-  unit: 'points',
+  unit: 'points', wide: true,
   variety: 'courses',
   quip(s) { return s >= 260 ? 'Free-range champion. The fox has given up.' : s >= 160 ? 'Clucking marvellous.' : s >= 80 ? 'A brave little hen. A loud little hen.' : 'The fox says thanks for dinner.'; },
   create(api) {
+    const heroX = () => api.W * (api.W < api.H ? 0.22 : 0.3); // further left on upright phones, for more look-ahead
     const rand = rng((api.shared.seed ||= 1 + Math.floor(Math.random() * 1e9))), R = (a, b) => a + rand() * (b - a);
     const gaps = [], knives = [], corn = [];        // gaps: {x0,x1}; knives: {x, tip (height of the point above the ground)}
     let built = 620, lastKind = '';
@@ -44,7 +45,7 @@ export default {
     const overGap = (x) => gaps.some((g) => x > g.x0 + 10 && x < g.x1 - 10);
     function hurt(why) {
       lives--; hen.inv = 1.5; api.sfx.setDuck(1); why === 'fox' ? api.sfx.boo() : api.sfx.hit(); api.sfx.setDuck(0.3); api.fx.shake(16); api.fx.flash(C.red, 0.25);
-      api.fx.burst(api.W * 0.3, api.H * 0.74 - (hen.h + 30) * api.u, { n: 10, emojis: ['🪶'], speed: 300, size: 6 });
+      api.fx.burst(heroX(), api.H * 0.74 - (hen.h + 30) * api.u, { n: 10, emojis: ['🪶'], speed: 300, size: 6 });
       if (why === 'gap') { const g = gaps.filter((q) => q.x0 < hen.x + 20).pop(); hen.x = (g ? g.x0 : hen.x) - 70; hen.h = 0; hen.vh = 0; hen.ground = true; }
       if (why !== 'knife') fox = Math.min(fox, hen.x - FOX_START);
       api.banner(why === 'fox' ? 'The fox got you!' : why === 'knife' ? 'Too high!' : 'Splash!', { color: C.red, size: 80 * api.u });
@@ -83,7 +84,7 @@ export default {
         if (t >= DUR) { over = true; api.hint(''); api.sfx.setDuck(1); api.sfx.success(); api.banner('Safe in the coop!', { color: C.mint }); setTimeout(() => api.end(), 1000); }
       },
       draw(g, W, H) {
-        const u = api.u, gy = H * 0.74, hx = W * 0.3, X = (wx) => hx + (wx - hen.x) * u, Y = (h) => gy - h * u, now = performance.now(), lv = clamp(api.mic.level);
+        const u = api.u, gy = H * 0.74, hx = heroX(), X = (wx) => hx + (wx - hen.x) * u, Y = (h) => gy - h * u, now = performance.now(), lv = clamp(api.mic.level);
         const x0 = hen.x - hx / u - 100, x1 = hen.x + (W - hx) / u + 100, top = Math.max(96 * u, 84);
         // farmyard: sky, sun, far hills, barns and a fence drifting by
         const sky = g.createLinearGradient(0, 0, 0, gy); sky.addColorStop(0, '#7FD0FF'); sky.addColorStop(1, '#E6F6FF'); g.fillStyle = sky; g.fillRect(0, 0, W, H);

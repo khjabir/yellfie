@@ -165,6 +165,7 @@ async function intro(game, order) {
       <p class="sub">${esc(game.tagline)}</p>
       <ul class="howto">${game.howTo.map((h) => `<li>${esc(h)}</li>`).join('')}</ul>
       ${game.crowd ? `<div class="crowd"><span class="emoji">📣</span> ${esc(game.crowd)}</div>` : ''}
+      ${game.wide && innerHeight > innerWidth && innerWidth < 700 ? '<p class="tip"><span class="emoji">📱</span> Tip: turn your phone sideways for a wider view of what is coming.</p>' : ''}
       ${optionControls(game)}
       ${modeControl(game)}
       <div class="order">${order.map((p, i) => chip(p, `<span class="n">${i + 1}</span>`)).join('')}</div>
@@ -365,7 +366,9 @@ function makeApi(game, player, index, order) {
     deal: (key, pool, n) => deal(game, key, pool, n),
     time: 0, score: 0, snaps: [],
     get W() { return W; }, get H() { return H; },
-    get u() { return Math.min(W / 1100, H / 720); },
+    // drawing unit: 1 on a 1100×720 landscape screen. Upright phones and tablets get a larger unit
+    // (as if the design were 700 wide), so game art stays big enough to read.
+    get u() { return Math.max(Math.min(W / 1100, H / 720), Math.min(W / 700, H / 900)); },
     get outlines() { return state.settings.outlines !== false; },
     option: (key) => optFor(game, key),
     add(n, x, y, label, color) {

@@ -44,7 +44,7 @@ export default {
           if (api.outlines) drawSkeleton(g, sb, { color: C.pink, lw: Math.max(5, sb.sw * 0.05) });
         }
         // pose card
-        const cw = 240 * u, cx = W - cw - 24 * u, cy = 110 * u;
+        const cw = 240 * u, cx = W - cw - 24 * u, cy = Math.max(110 * u, 92); // below the score chip on small screens
         blob(g, cx, cy, cw, 300 * u, 28 * u, C.cream, { lw: 5, shadow: 8 });
         g.save(); rrect(g, cx, cy, cw, 230 * u, 28 * u); g.clip(); drawPoseIcon(g, p.a, cx + cw / 2, cy + 112 * u, 96 * u); g.restore();
         emoji(g, p.e, cx + cw - 34 * u, cy + 34 * u, 40 * u);

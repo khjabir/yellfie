@@ -42,7 +42,7 @@ export default {
       draw(g, W, H) {
         const u = api.u; api.camera(g); g.fillStyle = 'rgba(42,14,92,.3)'; g.fillRect(0, 0, W, H);
         for (const P of hands) { if (api.outlines) drawHand(g, P, { color: C.mint, lw: Math.max(4, 5 * u), tip: false }); text(g, `${fingerCount(P)}`, P[9].x, P[9].y, { size: 44 * u, color: C.sun }); }
-        const sum = sums[i % sums.length], top = Math.max(104 * u, 90), cw = Math.min(460 * u, W * 0.8), right = okT > 0;
+        const sum = sums[i % sums.length], top = Math.max(104 * u, W < 520 ? 126 : 90), cw = Math.min(460 * u, W * 0.8), right = okT > 0;
         blob(g, W / 2 - cw / 2, top, cw, 130 * u, 30 * u, right ? C.mint : C.cream, { lw: 6, shadow: 8 });
         text(g, right ? '✓' : `${sum.q} = ?`, W / 2, top + 68 * u, { size: 76 * u, color: C.ink, stroke: null });
         // what the camera thinks you are showing, with a ring that fills while you hold the right answer

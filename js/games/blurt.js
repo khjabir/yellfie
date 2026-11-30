@@ -70,7 +70,7 @@ export default {
         const u = api.u, cat = cats[Math.min(i, ROUNDS - 1)];
         g.fillStyle = C.sky; g.fillRect(0, 0, W, H);
         g.fillStyle = 'rgba(255,255,255,.14)'; for (let y = 0, r = 0; y < H; y += 60 * u, r++) for (let x = r % 2 ? 30 * u : 0; x < W; x += 60 * u) { g.beginPath(); g.arc(x, y, 7 * u, 0, Math.PI * 2); g.fill(); }
-        const top = Math.max(130 * u, 110), cw = Math.min(W * 0.8, 720 * u);
+        const top = Math.max(130 * u, W < 520 ? 126 : 110), cw = Math.min(W * 0.8, 720 * u);
         blob(g, W / 2 - cw / 2, top, cw, 150 * u, 30 * u, C.cream, { lw: 6, shadow: 10 });
         emoji(g, cat.e, W / 2 - cw / 2 + 80 * u, top + 75 * u, 90 * u, Math.sin(performance.now() / 300) * 0.1);
         text(g, cat.name, W / 2 + 40 * u, top + 75 * u, { size: 76 * u, color: C.ink, stroke: null, maxWidth: cw - 180 * u });

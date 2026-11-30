@@ -49,6 +49,7 @@ export function circle(g, x, y, r, fill, { stroke = C.ink, lw = 4 } = {}) {
   if (lw) { g.lineWidth = lw; g.strokeStyle = stroke; g.stroke(); }
 }
 export function text(g, str, x, y, { size = 48, color = C.cream, stroke = C.ink, sw, align = 'center', base = 'middle', font = DISPLAY, weight = '400', alpha = 1, maxWidth } = {}) {
+  size = Math.max(size, 12); // never smaller than readable, even on a phone
   g.save(); g.globalAlpha *= alpha;
   g.font = `${weight} ${size}px ${font}`; g.textAlign = align; g.textBaseline = base; g.lineJoin = 'round';
   if (stroke) { g.lineWidth = sw ?? Math.max(3, size * 0.18); g.strokeStyle = stroke; g.strokeText(str, x, y, maxWidth); }

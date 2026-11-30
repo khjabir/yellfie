@@ -54,7 +54,7 @@ export default {
         const sx = W * 0.26, creeping = !awake && lv > 0.05 && lv <= lim;
         g.save(); g.translate(sx, floor - 50 * u - (creeping ? Math.abs(Math.sin(step)) * 10 * u : 0)); g.scale(-1, 1); emoji(g, awake ? '😱' : '🥷', 0, 0, 100 * u, creeping ? Math.sin(step) * 0.07 : 0); g.restore();
         // eyelid bar: how close the dragon is to waking
-        const bw = Math.min(420 * u, W * 0.5), bx = W / 2 - bw / 2, by = Math.max(100 * u, 88);
+        const bw = Math.min(420 * u, W * 0.5), bx = W / 2 - bw / 2, by = W < 520 ? 112 : Math.max(100 * u, 88); // under the Quit button on phones
         blob(g, bx, by, bw, 26 * u, 13 * u, C.cream, { lw: 4 }); if (anger > 0.02) blob(g, bx, by, Math.max(26 * u, bw * clamp(anger)), 26 * u, 13 * u, anger > 0.6 ? C.red : C.orange, { lw: 4 });
         emoji(g, '😴', bx - 30 * u, by + 13 * u, 40 * u); emoji(g, '👁️', bx + bw + 30 * u, by + 13 * u, 40 * u);
         for (let i = 0; i < 3; i++) emoji(g, i < lives ? '❤️' : '🖤', W / 2 - 40 * u + i * 40 * u, by + 60 * u, 30 * u);

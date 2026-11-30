@@ -237,7 +237,7 @@ Yellfie is developed and tested in **Google Chrome** on desktop. The other brows
 | Chrome / Edge (desktop) | ✅ All 30 games |
 | Safari (macOS) | Expected to work, untested |
 | Firefox | Expected to work except **Tongue Twister Turbo** and **Blurt It!**, which need the Web Speech API that Firefox lacks |
-| Phones and tablets | Works and can be installed as an app; the layout keeps clear of notches. The games are designed for a laptop-sized screen viewed from a few steps away, so a tablet or phone propped up works best |
+| Phones and tablets | Every game and screen adapts to upright and sideways phones: game art is drawn larger on narrow screens, the score moves to the top-right corner, and Start / Play again stay in view on short screens. The layout keeps clear of notches, and the app can be installed. Side-scrolling games (Flappy Holler, Cluck Run, Jump Quest and friends) show more of what is coming when the phone is turned sideways. Prop the phone or tablet up a few steps away for the camera games. |
 
 ## Deploying
 
@@ -448,6 +448,8 @@ export default {
 | `outlines`, `u`, `W`, `H`, `time` | Outline setting, UI scale unit, canvas size, seconds since start |
 
 Optional game fields: `ready` (text on the "you're up" card), `format(score)`, `quip(score)` (a line on the score card), `secretScore: true` (hide the score until the turn ends), and `unit: ''` when `format` already includes the unit.
+
+**Small screens.** `u` is 1 on a 1100×720 landscape screen and grows on upright phones so art stays readable; size and place things with `u`, `W` and `H` rather than fixed pixels. The player chip, score and Quit button cover the top of the screen: on phones (`W < 520`) keep anything near the top-left below about 112 px, and anything at the top-right below about 90 px. Set `wide: true` on side-scrolling games so the intro card suggests turning the phone sideways.
 
 `js/games/body.js` has shared helpers for camera games: `screenBody` (arms in screen pixels), `makePinch` (pinch-and-drag cursors), `fingersUp` / `fingerCount` / `rpsGesture` (hand shapes), and the outline drawers.
 

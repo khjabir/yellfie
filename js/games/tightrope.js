@@ -72,7 +72,7 @@ export default {
         g.restore();
         // steadiness gauge
         if (phase === 'walk' || phase === 'wait') {
-          const gw = 420 * u, gx = W / 2 - gw / 2, gy = 100 * u;
+          const gw = Math.min(420 * u, W * 0.56), gx = W / 2 - gw / 2, gy = W < 520 ? 114 : 100 * u; // below the score chip on phones
           blob(g, gx, gy, gw, 34 * u, 17 * u, C.cream, { lw: 4 }); blob(g, W / 2 - gw * 0.13, gy + 4, gw * 0.26, 34 * u - 8, 13 * u, C.mint, { lw: 0 });
           const dev = phase === 'walk' && api.mic.pitch ? clamp(cents(api.mic.pitch, ref) / 200, -1, 1) : 0;
           const nx = W / 2 + dev * gw / 2; g.fillStyle = C.ink; g.beginPath(); g.moveTo(nx, gy + 30 * u); g.lineTo(nx - 12 * u, gy - 12 * u); g.lineTo(nx + 12 * u, gy - 12 * u); g.closePath(); g.fill();
