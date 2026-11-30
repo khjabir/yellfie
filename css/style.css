@@ -357,3 +357,19 @@ input[type=range] { accent-color: var(--pink); width: 180px; }
 .mode-pick { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 4px 0 12px; }
 .mode-label { font-weight: 800; }
 .mode-note { margin: 0; font-size: .95rem; color: #5a4e75; font-weight: 600; }
+
+/* ---------- about section on the start screen (real, readable content for visitors and search engines) ---------- */
+.about { text-align: left; margin-top: 48px; color: #EADCFF; }
+.about h2 { font-family: var(--display); font-weight: 400; font-size: clamp(1.7rem, 5vw, 2.3rem); color: var(--cream); line-height: 1.1; margin: 0 0 12px; }
+.about h3 { color: var(--sun); font-size: 1.15rem; margin: 30px 0 12px; }
+.about p { margin: 0 0 12px; }
+.about-games { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 12px 20px; }
+.about-games li { display: flex; gap: 10px; align-items: flex-start; }
+.about-games .emoji { font-size: 1.55rem; flex: none; width: 1.5em; text-align: center; }
+.about-games b { color: var(--cream); display: block; }
+.about-steps { padding-left: 1.3em; margin: 0; display: grid; gap: 6px; }
+.about details { border-top: 2px dashed var(--grape-3); padding: 12px 0; }
+.about summary { cursor: pointer; font-weight: 800; color: var(--cream); }
+.about details p { margin: 8px 0 0; }
+.about a { color: var(--mint); }
+.about-foot { margin-top: 22px; }

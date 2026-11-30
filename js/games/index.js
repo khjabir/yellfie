@@ -28,8 +28,9 @@ import freeze from './freeze.js';
 import rps from './rps.js';
 import fingers from './fingers.js';
 import quest from './quest.js';
+import cluck from './cluck.js';
 
 export const GAMES = [
-  flappy, facejumble, quest, roar, jigsaw, faces, redlight, fruit, pitch, pose, dragon, header, balloon, chomp, singback,
+  flappy, cluck, facejumble, quest, roar, jigsaw, faces, redlight, fruit, pitch, pose, dragon, header, balloon, chomp, singback,
   wings, hop, wall, clap, freeze, stare, tightrope, rps, poker, blurt, fingers, twister, simon, meteor,
 ];

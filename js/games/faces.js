@@ -27,7 +27,7 @@ const FACES = [
   { e: '😱', name: 'Scream', want: { jaw: 0.65, browUp: 0.5, wide: 0.25 }, wt: { jaw: 1.5 }, avoid: { smile: 0.3 } },
   { e: '😴', name: 'Sleepy', want: { blink: 0.5 }, wt: { blink: 2 }, avoid: { wink: 0.3, smile: 0.3 } },
   { e: '🤨', name: 'Suspicious', want: { browAsym: 0.22, squint: 0.2 }, wt: { browAsym: 2 }, avoid: { jaw: 0.2, smile: 0.35 } },
-  { e: '🐡', name: 'Puffer fish', want: { puff: 0.25 }, wt: { puff: 2 }, avoid: { jaw: 0.15, smile: 0.3 } },
+  { e: '🤔', name: 'Hmm, thinking', want: { side: 0.28, browAsym: 0.14 }, wt: { side: 2 }, avoid: { jaw: 0.25, smile: 0.4 } },
   { e: '🙄', name: 'Eye roll', want: { lookUp: 0.45 }, wt: { lookUp: 2 }, avoid: { smile: 0.3, jaw: 0.3 } },
   { e: '😝', name: 'Silly squint', want: { squint: 0.35, jaw: 0.3, smile: 0.35 } },
   { e: '😬', name: 'Awkward', want: { stretch: 0.3, upper: 0.2 }, wt: { stretch: 2 }, avoid: { jaw: 0.3 } },

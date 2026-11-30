@@ -11,10 +11,14 @@
 
 <p align="center">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-FF2E88"></a>
-  <img alt="Games: 29" src="https://img.shields.io/badge/games-29-FFD23F">
+  <img alt="Games: 30" src="https://img.shields.io/badge/games-30-FFD23F">
   <img alt="No build step" src="https://img.shields.io/badge/build-none-3DF5C4">
   <img alt="Installable PWA" src="https://img.shields.io/badge/PWA-installable-4DA8FF">
   <img alt="Powered by MediaPipe" src="https://img.shields.io/badge/tracking-MediaPipe-7B2FFF">
+</p>
+
+<p align="center">
+  <b><a href="https://yellfie.vercel.app/">▶ Play Yellfie now at yellfie.vercel.app</a></b>
 </p>
 
 <p align="center">
@@ -52,13 +56,13 @@
 
 ## About
 
-Yellfie is a pack of 29 short party games for a group around one laptop or TV. Players type their names, then take turns in front of the screen. They shout to fly a bird, hum to steer a rocket, pull faces to match emoji, slice fruit with a fingertip, pinch floating eyes and lips onto a blank face, race to rebuild a jigsaw of their own selfie, and jog and jump for real to run a hero through a platform level. Each round ends on a podium and adds to a party leaderboard.
+Yellfie is a pack of 30 short party games for a group around one laptop or TV. Players type their names, then take turns in front of the screen. They shout to fly a bird, hum to steer a rocket, pull faces to match emoji, slice fruit with a fingertip, pinch floating eyes and lips onto a blank face, race to rebuild a jigsaw of their own selfie, and jog and jump for real to run a hero through a platform level. Each round ends on a podium and adds to a party leaderboard.
 
 There is **no server, no account and no database**. It's a static web page: camera frames and audio are analysed locally with [MediaPipe](https://developers.google.com/mediapipe) (WebAssembly) and the Web Audio API.
 
 ## Features
 
-- **29 games**: 12 controlled by voice, 17 by camera (face, body and hand tracking, including pinch and finger-counting gestures).
+- **30 games**: 13 controlled by voice, 17 by camera (face, body and hand tracking, including pinch and finger-counting gestures).
 - **Players and party points**: add names and an animal avatar, then watch the standings update after every game. Scores persist in the browser until you reset them.
 - **Turn-based hot seat**: a "you're up" card, a 3-2-1 countdown, a score card with a quip, then the next player.
 - **Same or different challenges**: give every player identical faces, poses, walls or rhythms for a fair fight, or a fresh set each for variety. Challenges aren't repeated until the pool runs out.
@@ -158,6 +162,7 @@ Measured side by side (median of 9 reloads, two rounds): page-ready time stayed 
 | 🐉 **Don't Wake the Dragon** | Whisper to tiptoe through the cave. Cross the red line and the dragon wakes. | Quiet control |
 | 🎼 **Sing It Back** | Hear a note, sing it back and hold it. Any octave counts. | Pitch accuracy |
 | 💬 **Blurt It!** | Shout as many fruits, animals or countries as you can in 15 seconds. | Speech recognition |
+| 🐓 **Cluck Run** | Make hen sounds: a soft cluck walks the hen, a loud one makes it jump, and the louder the higher. Clear the gaps without jumping into the hanging knives, and keep ahead of the fox. | Loudness control |
 | 🐸 **Hup Hop** | Short shouts make a frog jump the logs. Stay quiet under the bees. | Sound bursts |
 
 ### 📷 Camera games
@@ -229,7 +234,7 @@ Yellfie is developed and tested in **Google Chrome** on desktop. The other brows
 
 | Browser | Status |
 | --- | --- |
-| Chrome / Edge (desktop) | ✅ All 29 games |
+| Chrome / Edge (desktop) | ✅ All 30 games |
 | Safari (macOS) | Expected to work, untested |
 | Firefox | Expected to work except **Tongue Twister Turbo** and **Blurt It!**, which need the Web Speech API that Firefox lacks |
 | Phones and tablets | Works and can be installed as an app; the layout keeps clear of notches. The games are designed for a laptop-sized screen viewed from a few steps away, so a tablet or phone propped up works best |
@@ -238,7 +243,27 @@ Yellfie is developed and tested in **Google Chrome** on desktop. The other brows
 
 Yellfie is a static site, so any static host works: GitHub Pages, Netlify, Vercel, Cloudflare Pages or your own server. It must be served over **HTTPS**, or browsers will block the camera, microphone, installing and offline mode. It works from a sub-path such as `/yellfie/`, because every path is relative.
 
+**Live site:** Yellfie runs on Vercel at **https://yellfie.vercel.app/**, deployed from `main` with no build step.
+
 **GitHub Pages:** in the repo open *Settings → Pages*, choose *Deploy from a branch*, and pick `main` / root. The game will be live at `https://khjabir.github.io/yellfie/`. The bundled files in `vendor/` are each well under GitHub's 100 MB file limit.
+
+### Search engines and link previews (SEO)
+
+Everything search engines and social apps read is generated from the real game list by one script:
+
+```bash
+npm run seo
+```
+
+It rewrites, in place:
+
+- the `<head>` block in `index.html`: title, description, canonical link, Open Graph and Twitter tags (the preview card is `assets/og-image.png`), and structured data (`WebSite`, `VideoGame`, the list of games, and the questions)
+- the **About** section on the start screen: readable text listing every game, how to play and common questions
+- `sitemap.xml` and `robots.txt`
+
+Run it after adding or renaming a game. If you move to a custom domain, change `SITE` at the top of `scripts/build-seo.mjs` and run it again.
+
+**To get listed on Google:** open [Google Search Console](https://search.google.com/search-console), add `https://yellfie.vercel.app/` as a *URL prefix* property, choose the *HTML tag* method, paste the code into `GOOGLE_VERIFY` in `scripts/build-seo.mjs`, run `npm run seo`, deploy and press *Verify*. Then submit `sitemap.xml` under *Sitemaps* and request indexing of the home page under *URL inspection*. [Bing Webmaster Tools](https://www.bing.com/webmasters) can import the site from Search Console.
 
 ### Bundled tracking files (`vendor/`)
 
@@ -321,6 +346,7 @@ yellfie/
 ├── index.html              App shell
 ├── manifest.webmanifest    PWA manifest (name, icons, colours, screenshots)
 ├── sw.js                   Service worker (offline support, tracker cache)
+├── robots.txt, sitemap.xml For search engines (generated by `npm run seo`)
 ├── css/
 │   ├── style.css           All styles (design tokens at the top)
 │   └── fonts.css           Self-hosted font faces
@@ -343,6 +369,7 @@ yellfie/
 ├── assets/                 Logo, app icons and fonts
 ├── vendor/                 MediaPipe library and models (optional, see Deploying)
 ├── scripts/fetch-vendor.mjs
+├── scripts/build-seo.mjs   Regenerates the SEO tags, About section, sitemap and robots.txt
 └── docs/screenshots/
 ```
 
